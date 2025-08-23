@@ -5,11 +5,11 @@ interface TransactionItemProps {
     id: string;
     type: string;
     amount: string;
-    description: string;
+    description: string | null;
     status: string;
     transactionId: string;
-    createdAt: string;
-    recipientPhone?: string;
+    createdAt: Date | null;
+    recipientPhone?: string | null;
     metadata?: any;
   };
   detailed?: boolean;
@@ -45,7 +45,8 @@ export default function TransactionItem({ transaction, detailed = false }: Trans
     );
   };
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString: Date | null) => {
+    if (!dateString) return 'Unknown date';
     const date = new Date(dateString);
     const now = new Date();
     const diffTime = Math.abs(now.getTime() - date.getTime());
@@ -86,7 +87,7 @@ export default function TransactionItem({ transaction, detailed = false }: Trans
             </div>
             <div>
               <p className="font-semibold text-gray-800" data-testid="text-transaction-description">
-                {transaction.description}
+                {transaction.description || 'Transaction'}
               </p>
               <p className="text-sm text-gray-500" data-testid="text-transaction-date">
                 {formatDate(transaction.createdAt)}

@@ -20,7 +20,7 @@ export interface IStorage {
   updateUserWallet(userId: string, amount: string): Promise<User>;
 
   // Transaction operations
-  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  createTransaction(transaction: Omit<InsertTransaction, 'transactionId'>): Promise<Transaction>;
   getUserTransactions(userId: string, type?: string): Promise<Transaction[]>;
   getTransactionById(id: string): Promise<Transaction | undefined>;
   updateTransactionStatus(id: string, status: string): Promise<Transaction>;

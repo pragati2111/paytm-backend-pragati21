@@ -7,12 +7,13 @@ import TransactionItem from "@/components/TransactionItem";
 import BottomNavigation from "@/components/BottomNavigation";
 import { Button } from "@/components/ui/button";
 import { useLocation } from "wouter";
+import { type Transaction } from "@shared/schema";
 
 export default function Home() {
   const { user } = useAuth();
   const [, setLocation] = useLocation();
 
-  const { data: transactions = [] } = useQuery({
+  const { data: transactions = [] } = useQuery<Transaction[]>({
     queryKey: ["/api/transactions"],
     enabled: !!user,
   });

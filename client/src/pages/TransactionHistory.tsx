@@ -6,20 +6,21 @@ import BottomNavigation from "@/components/BottomNavigation";
 import TransactionItem from "@/components/TransactionItem";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { type Transaction } from "@shared/schema";
 
 export default function TransactionHistory() {
   const { user } = useAuth();
   const [selectedFilter, setSelectedFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const { data: transactions = [], isLoading } = useQuery({
+  const { data: transactions = [], isLoading } = useQuery<Transaction[]>({
     queryKey: ["/api/transactions"],
     enabled: !!user,
   });
 
-  const filteredTransactions = transactions.filter((transaction: any) => {
+  const filteredTransactions = transactions.filter((transaction) => {
     const matchesFilter = selectedFilter === "all" || transaction.type === selectedFilter;
-    const matchesSearch = transaction.description
+    const matchesSearch = (transaction.description || '')
       .toLowerCase()
       .includes(searchQuery.toLowerCase());
     return matchesFilter && matchesSearch;
@@ -88,7 +89,7 @@ export default function TransactionHistory() {
                   <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                 </div>
               ) : filteredTransactions.length > 0 ? (
-                filteredTransactions.map((transaction: any) => (
+                filteredTransactions.map((transaction) => (
                   <TransactionItem key={transaction.id} transaction={transaction} detailed />
                 ))
               ) : (

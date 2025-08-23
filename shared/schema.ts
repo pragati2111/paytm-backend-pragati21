@@ -83,6 +83,7 @@ export type BillCategory = typeof billCategories.$inferSelect;
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
   createdAt: true,
+  transactionId: true,
 });
 
 export const sendMoneySchema = z.object({

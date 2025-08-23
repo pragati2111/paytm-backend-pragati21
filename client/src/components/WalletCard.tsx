@@ -10,7 +10,7 @@ interface WalletCardProps {
 export default function WalletCard({ onAddMoney }: WalletCardProps) {
   const { user } = useAuth();
 
-  const { data: walletData } = useQuery({
+  const { data: walletData } = useQuery<{ balance: string }>({
     queryKey: ["/api/wallet/balance"],
     enabled: !!user,
   });
