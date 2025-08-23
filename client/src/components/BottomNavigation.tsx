@@ -9,8 +9,8 @@ export default function BottomNavigation({ activeTab }: BottomNavigationProps) {
 
   const tabs = [
     { key: "home", label: "Home", icon: "fas fa-home", path: "/" },
+    { key: "offers", label: "Offers", icon: "fas fa-gift", path: "/offers" },
     { key: "history", label: "History", icon: "fas fa-history", path: "/history" },
-    { key: "qr", label: "QR Code", icon: "fas fa-qrcode", path: "/qr-code" },
     { key: "profile", label: "Profile", icon: "fas fa-user", path: "/profile" },
   ];
 

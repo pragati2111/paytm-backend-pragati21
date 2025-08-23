@@ -11,23 +11,33 @@ export default function Profile() {
 
   const menuItems = [
     {
-      icon: "fas fa-wallet",
-      label: "Wallet Settings",
-      action: () => {},
+      icon: "fas fa-id-card",
+      label: "KYC Verification",
+      action: () => setLocation("/kyc"),
+    },
+    {
+      icon: "fas fa-gift",
+      label: "Offers & Rewards",
+      action: () => setLocation("/offers"),
+    },
+    {
+      icon: "fas fa-bell",
+      label: "Notifications",
+      action: () => setLocation("/notifications"),
     },
     {
       icon: "fas fa-credit-card",
       label: "Payment Methods",
-      action: () => {},
+      action: () => setLocation("/add-money"),
+    },
+    {
+      icon: "fas fa-headset",
+      label: "Chat Support",
+      action: () => setLocation("/chat"),
     },
     {
       icon: "fas fa-shield-alt",
       label: "Security & Privacy",
-      action: () => {},
-    },
-    {
-      icon: "fas fa-headset",
-      label: "Help & Support",
       action: () => {},
     },
   ];

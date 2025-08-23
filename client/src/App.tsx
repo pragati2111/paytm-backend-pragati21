@@ -13,6 +13,11 @@ import BillPayment from "@/pages/BillPayment";
 import QRCode from "@/pages/QRCode";
 import TransactionHistory from "@/pages/TransactionHistory";
 import Profile from "@/pages/Profile";
+import Offers from "@/pages/Offers";
+import KYC from "@/pages/KYC";
+import Notifications from "@/pages/Notifications";
+import Chat from "@/pages/Chat";
+import AddMoney from "@/pages/AddMoney";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -30,6 +35,11 @@ function Router() {
           <Route path="/qr-code" component={QRCode} />
           <Route path="/history" component={TransactionHistory} />
           <Route path="/profile" component={Profile} />
+          <Route path="/offers" component={Offers} />
+          <Route path="/kyc" component={KYC} />
+          <Route path="/notifications" component={Notifications} />
+          <Route path="/chat" component={Chat} />
+          <Route path="/add-money" component={AddMoney} />
         </>
       )}
       <Route component={NotFound} />
